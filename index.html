@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breakfast Lovers - Alfama, Lisbon</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800&display=swap');
+        
+        :root {
+            --primary: #f8fafc;
+            --secondary: #f1f5f9;
+            --accent: #f97316;
+            --accent-light: #fb923c;
+            --text-primary: #0f172a;
+            --text-secondary: #64748b;
+            --surface: #ffffff;
+            --surface-elevated: #fefefe;
+            --shadow-primary: rgba(15, 23, 42, 0.08);
+            --shadow-secondary: rgba(15, 23, 42, 0.04);
+            --gradient-primary: linear-gradient(135deg, #f97316 0%, #fb923c 100%);
+            --gradient-surface: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+        }
+        
+        [data-theme="dark"] {
+            --primary: #0f172a;
+            --secondary: #1e293b;
+            --accent: #fb923c;
+            --accent-light: #fdba74;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --surface: #1e293b;
+            --surface-elevated: #334155;
+            --shadow-primary: rgba(0, 0, 0, 0.3);
+            --shadow-secondary: rgba(0, 0, 0, 0.15);
+            --gradient-primary: linear-gradient(135deg, #fb923c 0%, #fdba74 100%);
+            --gradient-surface: linear-gradient(145deg, #1e293b 0%, #334155 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        /* Advanced Neumorphism */
+        .neo-card {
+            background: var(--gradient-surface);
+            border-radius: 24px;
+            box-shadow: 
+                20px 20px 40px var(--shadow-primary),
+                -20px -20px 40px rgba(255, 255, 255, 0.8),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .neo-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 
+                25px 25px 50px var(--shadow-primary),
+                -25px -25px 50px rgba(255, 255, 255, 0.9),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+        }
+        
+        .neo-button {
+            background: var(--gradient-surface);
+            border-radius: 20px;
+            box-shadow: 
+                8px 8px 16px var(--shadow-primary),
+                -8px -8px 16px rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .neo-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .neo-button:hover::before {
+            left: 100%;
+        }
+        
+        .neo-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 
+                12px 12px 24px var(--shadow-primary),
+                -12px -12px 24px rgba(255, 255, 255, 0.8);
+        }
+        
+        .neo-button:active {
+            transform: translateY(0);
+            box-shadow: 
+                4px 4px 8px var(--shadow-primary),
+                -4px -4px 8px rgba(255, 255, 255, 0.6);
+        }
+        
+        .neo-inset {
+            background: var(--surface);
+            border-radius: 16px;
+            box-shadow: 
+                inset 6px 6px 12px var(--shadow-secondary),
+                inset -6px -6px 12px rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Hero Section */
+        .hero-container {
+            min-height: 100vh;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(249, 115, 22, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(251, 146, 60, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(253, 186, 116, 0.1) 0%, transparent 50%),
+                var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="%23f97316" opacity="0.02"/><circle cx="75" cy="75" r="1" fill="%23fb923c" opacity="0.02"/><circle cx="50" cy="10" r="0.5" fill="%23fdba74" opacity="0.03"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.5;
+        }
+        
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+        
+        .floating-element {
+            position: absolute;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .floating-element:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .floating-element:nth-child(2) {
+            width: 120px;
+            height: 120px;
+            top: 60%;
+            right: 15%;
+            animation-delay: 2s;
+        }
+        
+        .floating-element:nth-child(3) {
+            width: 60px;
+            height: 60px;
+            bottom: 30%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+        
+        /* Navigation */
+        .nav-container {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 50px;
+            padding: 8px;
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .nav-item {
+            padding: 12px 20px;
+            border-radius: 40px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .nav-item.active {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: 0 4px 16px rgba(249, 115, 22, 0.3);
+        }
+        
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-20px) rotate(120deg); }
+            66% { transform: translateY(10px) rotate(240deg); }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        .animate-fade-up {
+            animation: fadeInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+        
+        .animate-slide-left {
+            animation: slideInLeft 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+        
+        .animate-slide-right {
+            animation: slideInRight 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+        
+        .animate-scale {
+            animation: scaleIn 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+        
+        /* Glass morphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Menu Grid */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 32px;
+            padding: 0 20px;
+        }
+        
+        .menu-item {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .menu-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--gradient-primary);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            border-radius: 24px;
+        }
+        
+        .menu-item:hover::before {
+            opacity: 0.05;
+        }
+        
+        /* Testimonial Cards */
+        .testimonial-slider {
+            position: relative;
+            overflow: hidden;
+            border-radius: 32px;
+        }
+        
+        .testimonial-track {
+            display: flex;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .testimonial-slide {
+            min-width: 100%;
+            padding: 48px;
+        }
+        
+        /* Location Section */
+        .location-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        @media (max-width: 768px) {
+            .location-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            
+            .menu-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .nav-container {
+                left: 20px;
+                right: 20px;
+                transform: none;
+                border-radius: 20px;
+            }
+        }
+        
+        /* Utility Classes */
+        .section-padding {
+            padding: 120px 0;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        
+        .text-gradient {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hidden-lang {
+            display: none;
+        }
+        
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-primary);
+            transform-origin: left;
+            transform: scaleX(0);
+            z-index: 9999;
+        }
+    </style>
+</head>
+<body>
+    <!-- Scroll Indicator -->
+    <div class="scroll-indicator" id="scrollIndicator"></div>
+
+    <!-- Navigation -->
+    <nav class="nav-container">
+        <div class="flex items-center space-x-2">
+            <a href="#home" class="nav-item text-sm font-medium">
+                <i class="fas fa-home mr-2"></i>
+                <span class="lang-en">Home</span>
+                <span class="lang-es hidden-lang">Inicio</span>
+            </a>
+            <a href="#menu" class="nav-item text-sm font-medium">
+                <i class="fas fa-utensils mr-2"></i>
+                <span class="lang-en">Menu</span>
+                <span class="lang-es hidden-lang">Menú</span>
+            </a>
+            <a href="#about" class="nav-item text-sm font-medium">
+                <i class="fas fa-heart mr-2"></i>
+                <span class="lang-en">About</span>
+                <span class="lang-es hidden-lang">Nosotros</span>
+            </a>
+            <a href="#location" class="nav-item text-sm font-medium">
+                <i class="fas fa-map-marker-alt mr-2"></i>
+                <span class="lang-en">Visit</span>
+                <span class="lang-es hidden-lang">Visitar</span>
+            </a>
+            
+            <div class="flex items-center space-x-2 ml-4 pl-4 border-l border-white/20">
+                <button id="langToggle" class="neo-button px-4 py-2 text-xs font-semibold">
+                    <span id="currentLang">EN</span>
+                </button>
+                <button id="themeToggle" class="neo-button p-2">
+                    <i class="fas fa-sun" id="themeIcon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-container flex items-center justify-center relative">
+        <div class="floating-elements">
+            <div class="floating-element"></div>
+            <div class="floating-element"></div>
+            <div class="floating-element"></div>
+        </div>
+        
+        <div class="container text-center relative z-10">
+            <div class="max-w-4xl mx-auto">
+                <h1 class="font-display text-6xl md:text-8xl font-bold mb-8 animate-fade-up">
+                    <span class="text-gradient">
+                        <span class="lang-en">Breakfast</span>
+                        <span class="lang-es hidden-lang">Amantes del</span>
+                    </span>
+                    <br>
+                    <span class="lang-en">Lovers</span>
+                    <span class="lang-es hidden-lang">Desayuno</span>
+                </h1>
+                
+                <p class="text-xl md:text-2xl mb-12 text-gray-600 max-w-2xl mx-auto animate-fade-up" style="animation-delay: 0.2s;">
+                    <span class="lang-en">Your Brunch Haven in Alfama's Heart<br>Where Every Bite Tells a Story</span>
+                    <span class="lang-es hidden-lang">Tu Refugio de Brunch en el Corazón de Alfama<br>Donde Cada Bocado Cuenta una Historia</span>
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-6 justify-center animate-fade-up" style="animation-delay: 0.4s;">
+                    <button class="neo-button px-10 py-4 text-lg font-semibold group">
+                        <span class="relative z-10">
+                            <i class="fas fa-utensils mr-3"></i>
+                            <span class="lang-en">Explore Menu</span>
+                            <span class="lang-es hidden-lang">Explorar Menú</span>
+                        </span>
+                    </button>
+                    <button class="neo-button px-10 py-4 text-lg font-semibold group">
+                        <span class="relative z-10">
+                            <i class="fas fa-map-marker-alt mr-3"></i>
+                            <span class="lang-en">Find Us</span>
+                            <span class="lang-es hidden-lang">Encuéntranos</span>
+                        </span>
+                    </button>
+                </div>
+                
+                <div class="mt-16 animate-fade-up" style="animation-delay: 0.6s;">
+                    <div class="inline-flex items-center space-x-4 glass rounded-full px-6 py-3">
+                        <div class="flex -space-x-2">
+                            <div class="w-8 h-8 rounded-full bg-gradient-to-r from-orange-400 to-pink-400"></div>
+                            <div class="w-8 h-8 rounded-full bg-gradient-to-r from-blue-400 to-purple-400"></div>
+                            <div class="w-8 h-8 rounded-full bg-gradient-to-r from-green-400 to-blue-400"></div>
+                        </div>
+                        <span class="text-sm font-medium">
+                            <span class="lang-en">Loved by 1000+ locals</span>
+                            <span class="lang-es hidden-lang">Amado por más de 1000 locales</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class="fas fa-chevron-down text-2xl text-gray-400"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section-padding" style="background: var(--secondary);">
+        <div class="container">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-20">
+                    <h2 class="font-display text-5xl md:text-6xl font-bold mb-8 text-gradient animate-fade-up">
+                        <span class="lang-en">Our Story</span>
+                        <span class="lang-es hidden-lang">Nuestra Historia</span>
+                    </h2>
+                    <div class="w-24 h-1 bg-gradient-to-r from-orange-400 to-orange-600 mx-auto mb-8 animate-scale"></div>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                    <div class="animate-slide-left">
+                        <div class="neo-card p-12">
+                            <h3 class="font-display text-3xl font-semibold mb-6">
+                                <span class="lang-en">A Hidden Gem in Alfama</span>
+                                <span class="lang-es hidden-lang">Una Joya Escondida en Alfama</span>
+                            </h3>
+                            <p class="text-lg leading-relaxed mb-6" style="color: var(--text-secondary);">
+                                <span class="lang-en">Nestled in the heart of Lisbon's most charming neighborhood, we've been serving exceptional breakfast and brunch experiences since our doors first opened. Our cozy space features beautiful vaulted brick interiors that echo the authentic Portuguese architecture.</span>
+                                <span class="lang-es hidden-lang">Ubicado en el corazón del barrio más encantador de Lisboa, hemos estado sirviendo experiencias excepcionales de desayuno y brunch desde que abrimos nuestras puertas. Nuestro espacio acogedor cuenta con hermosos interiores de ladrillo abovedado que hacen eco de la auténtica arquitectura portuguesa.</span>
+                            </p>
+                            <p class="text-lg leading-relaxed" style="color: var(--text-secondary);">
+                                <span class="lang-en">From our signature Eggs Benedict variations to fluffy mini pancakes and artisanal avocado toast, every dish is crafted with love and the finest local ingredients.</span>
+                                <span class="lang-es hidden-lang">Desde nuestras variaciones exclusivas de Huevos Benedict hasta mini panqueques esponjosos y tostadas de aguacate artesanales, cada plato está elaborado con amor y los mejores ingredientes locales.</span>
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="animate-slide-right">
+                        <div class="neo-card p-8">
+                            <div class="grid grid-cols-2 gap-6">
+                                <div class="text-center">
+                                    <div class="neo-inset w-20 h-20 mx-auto mb-4 flex items-center justify-center">
+                                        <i class="fas fa-award text-2xl text-orange-500"></i>
+                                    </div>
+                                    <h4 class="font-semibold text-lg mb-2">
+                                        <span class="lang-en">Award Winning</span>
+                                        <span class="lang-es hidden-lang">Premiado</span>
+                                    </h4>
+                                    <p class="text-sm" style="color: var(--text-secondary);">
+                                        <span class="lang-en">Best Brunch 2024</span>
+                                        <span class="lang-es hidden-lang">Mejor Brunch 2024</span>
+                                    </p>
+                                </div>
+                                <div class="text-center">
+                                    <div class="neo-inset w-20 h-20 mx-auto mb-4 flex items-center justify-center">
+                                        <i class="fas fa-leaf text-2xl text-green-500"></i>
+                                    </div>
+                                    <h4 class="font-semibold text-lg mb-2">
+                                        <span class="lang-en">Fresh Local</span>
+                                        <span class="lang-es hidden-lang">Local Fresco</span>
+                                    </h4>
+                                    <p class="text-sm" style="color: var(--text-secondary);">
+                                        <span class="lang-en">Ingredients</span>
+                                        <span class="lang-es hidden-lang">Ingredientes</span>
+                                    </p>
+                                </div>
+                                <div class="text-center">
+                                    <div class="neo-inset w-20 h-20 mx-auto mb-4 flex items-center justify-center">
+                                        <i class="fas fa-heart text-2xl text-red-500"></i>
+                                    </div>
+                                    <h4 class="font-semibold text-lg mb-2">
+                                        <span class="lang-en">Made with Love</span>
+                                        <span class="lang-es hidden-lang">Hecho con Amor</span>
+                                    </h4>
+                                    <p class="text-sm" style="color: var(--text-secondary);">
+                                        <span class="lang-en">Every dish</span>
+                                        <span class="lang-es hidden-lang">Cada plato</span>
+                                    </p>
+                                </div>
+                                <div class="text-center">
+                                    <div class="neo-inset w-20 h-20 mx-auto mb-4 flex items-center justify-center">
+                                        <i class="fas fa-clock text-2xl text-blue-500"></i>
+                                    </div>
+                                    <h4 class="font-semibold text-lg mb-2">
+                                        <span class="lang-en">Daily Fresh</span>
+                                        <span class="lang-es hidden-lang">Fresco Diario</span>
+                                    </h4>
+                                    <p class="text-sm" style="color: var(--text-secondary);">8AM - 4PM</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="section-padding">
+        <div class="container">
+            <div class="text-center mb-20">
+                <h2 class="font-display text-5xl md:text-6xl font-bold mb-8 text-gradient">
+                    <span class="lang-en">Signature Dishes</span>
+                    <span class="lang-es hidden-lang">Platos Exclusivos</span>
+                </h2>
+                <p class="text-xl max-w-2xl mx-auto" style="color: var(--text-secondary);">
+                    <span class="lang-en">Discover our carefully crafted menu featuring the finest breakfast and brunch creations</span>
+                    <span class="lang-es hidden-lang">Descubre nuestro menú cuidadosamente elaborado con las mejores creaciones de desayuno y brunch</span>
+                </p>
+            </div>
+            
+            <div class="menu-grid">
+                <!-- Menu Item 1 -->
+                <div class="neo-card menu-item p-8 group">
+                    <div class="relative mb-6 overflow-hidden rounded-2xl">
+                        <div class="w-full h-64 bg-gradient-to-br from-yellow-200 via-orange-200 to-red-200 flex items-center justify-center">
+                            <span class="text-8xl group-hover:scale-110 transition-transform duration-500">🍳</span>
+                        </div>
+                        <div class="absolute top-4 right-4 neo-button px-3 py-1 text-sm font-semibold text-orange-600">
+                            <span class="lang-en">Signature</span>
+                            <span class="lang-es hidden-lang">Exclusivo</span>
+                        </div>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold mb-3">
+                        <span class="lang-en">Classic Eggs Benedict</span>
+                        <span class="lang-es hidden-lang">Huevos Benedict Clásicos</span>
+                    </h3>
+                    <p class="mb-4" style="color: var(--text-secondary);">
+                        <span class="lang-en">Perfectly poached eggs on toasted English muffins with Canadian bacon and our signature hollandaise sauce</span>
+                        <span class="lang-es hidden-lang">Huevos pochados perfectos en muffins ingleses tostados con tocino canadiense y nuestra salsa holandesa exclusiva</span>
+                    </p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-2xl font-bold text-gradient">€12.50</span>
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Menu Item 2 -->
+                <div class="neo-card menu-item p-8 group">
+                    <div class="relative mb-6 overflow-hidden rounded-2xl">
+                        <div class="w-full h-64 bg-gradient-to-br from-pink-200 via-rose-200 to-orange-200 flex items-center justify-center">
+                            <span class="text-8xl group-hover:scale-110 transition-transform duration-500">🦐</span>
+                        </div>
+                        <div class="absolute top-4 right-4 neo-button px-3 py-1 text-sm font-semibold text-pink-600">
+                            <span class="lang-en">Special</span>
+                            <span class="lang-es hidden-lang">Especial</span>
+                        </div>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold mb-3">
+                        <span class="lang-en">Shrimp Croissant Benedict</span>
+                        <span class="lang-es hidden-lang">Benedict de Croissant de Camarón</span>
+                    </h3>
+                    <p class="mb-4" style="color: var(--text-secondary);">
+                        <span class="lang-en">Fresh Atlantic shrimp on buttery croissant with poached eggs and saffron hollandaise</span>
+                        <span class="lang-es hidden-lang">Camarones frescos del Atlántico en croissant mantecoso con huevos pochados y holandesa de azafrán</span>
+                    </p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-2xl font-bold text-gradient">€15.90</span>
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Menu Item 3 -->
+                <div class="neo-card menu-item p-8 group">
+                    <div class="relative mb-6 overflow-hidden rounded-2xl">
+                        <div class="w-full h-64 bg-gradient-to-br from-amber-200 via-yellow-200 to-orange-200 flex items-center justify-center">
+                            <span class="text-8xl group-hover:scale-110 transition-transform duration-500">🥞</span>
+                        </div>
+                        <div class="absolute top-4 right-4 neo-button px-3 py-1 text-sm font-semibold text-amber-600">
+                            <span class="lang-en">Popular</span>
+                            <span class="lang-es hidden-lang">Popular</span>
+                        </div>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold mb-3">
+                        <span class="lang-en">Fluffy Mini Pancakes</span>
+                        <span class="lang-es hidden-lang">Mini Panqueques Esponjosos</span>
+                    </h3>
+                    <p class="mb-4" style="color: var(--text-secondary);">
+                        <span class="lang-en">Stack of 12 fluffy mini pancakes with maple syrup, fresh berries, and whipped cream</span>
+                        <span class="lang-es hidden-lang">Torre de 12 mini panqueques esponjosos con jarabe de arce, bayas frescas y crema batida</span>
+                    </p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-2xl font-bold text-gradient">€9.80</span>
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Menu Item 4 -->
+                <div class="neo-card menu-item p-8 group">
+                    <div class="relative mb-6 overflow-hidden rounded-2xl">
+                        <div class="w-full h-64 bg-gradient-to-br from-green-200 via-emerald-200 to-teal-200 flex items-center justify-center">
+                            <span class="text-8xl group-hover:scale-110 transition-transform duration-500">🥑</span>
+                        </div>
+                        <div class="absolute top-4 right-4 neo-button px-3 py-1 text-sm font-semibold text-green-600">
+                            <span class="lang-en">Healthy</span>
+                            <span class="lang-es hidden-lang">Saludable</span>
+                        </div>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold mb-3">
+                        <span class="lang-en">Artisan Avocado Toast</span>
+                        <span class="lang-es hidden-lang">Tostada de Aguacate Artesanal</span>
+                    </h3>
+                    <p class="mb-4" style="color: var(--text-secondary);">
+                        <span class="lang-en">Smashed avocado on sourdough with cherry tomatoes, feta cheese, and everything seasoning</span>
+                        <span class="lang-es hidden-lang">Aguacate machacado en pan de masa madre con tomates cherry, queso feta y condimento especial</span>
+                    </p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-2xl font-bold text-gradient">€8.50</span>
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Menu Item 5 -->
+                <div class="neo-card menu-item p-8 group">
+                    <div class="relative mb-6 overflow-hidden rounded-2xl">
+                        <div class="w-full h-64 bg-gradient-to-br from-purple-200 via-pink-200 to-rose-200 flex items-center justify-center">
+                            <span class="text-8xl group-hover:scale-110 transition-transform duration-500">🍓</span>
+                        </div>
+                        <div class="absolute top-4 right-4 neo-button px-3 py-1 text-sm font-semibold text-purple-600">
+                            <span class="lang-en">Fresh</span>
+                            <span class="lang-es hidden-lang">Fresco</span>
+                        </div>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold mb-3">
+                        <span class="lang-en">Açaí Smoothie Bowl</span>
+                        <span class="lang-es hidden-lang">Bowl de Smoothie de Açaí</span>
+                    </h3>
+                    <p class="mb-4" style="color: var(--text-secondary);">
+                        <span class="lang-en">Organic açaí smoothie topped with granola, fresh berries, coconut flakes, and honey</span>
+                        <span class="lang-es hidden-lang">Smoothie de açaí orgánico con granola, bayas frescas, coco rallado y miel</span>
+                    </p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-2xl font-bold text-gradient">€11.20</span>
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Menu Item 6 -->
+                <div class="neo-card menu-item p-8 group">
+                    <div class="relative mb-6 overflow-hidden rounded-2xl">
+                        <div class="w-full h-64 bg-gradient-to-br from-orange-200 via-amber-200 to-yellow-200 flex items-center justify-center">
+                            <span class="text-8xl group-hover:scale-110 transition-transform duration-500">🍞</span>
+                        </div>
+                        <div class="absolute top-4 right-4 neo-button px-3 py-1 text-sm font-semibold text-orange-600">
+                            <span class="lang-en">Classic</span>
+                            <span class="lang-es hidden-lang">Clásico</span>
+                        </div>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold mb-3">
+                        <span class="lang-en">Brioche French Toast</span>
+                        <span class="lang-es hidden-lang">Tostada Francesa de Brioche</span>
+                    </h3>
+                    <p class="mb-4" style="color: var(--text-secondary);">
+                        <span class="lang-en">Thick-cut brioche soaked in vanilla custard, grilled golden and served with seasonal fruit</span>
+                        <span class="lang-es hidden-lang">Brioche cortado grueso empapado en natillas de vainilla, dorado a la parrilla y servido con fruta de temporada</span>
+                    </p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-2xl font-bold text-gradient">€10.30</span>
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section-padding" style="background: var(--secondary);">
+        <div class="container">
+            <div class="text-center mb-20">
+                <h2 class="font-display text-5xl md:text-6xl font-bold mb-8 text-gradient">
+                    <span class="lang-en">Guest Stories</span>
+                    <span class="lang-es hidden-lang">Historias de Huéspedes</span>
+                </h2>
+                <p class="text-xl max-w-2xl mx-auto" style="color: var(--text-secondary);">
+                    <span class="lang-en">What our beloved guests say about their experience</span>
+                    <span class="lang-es hidden-lang">Lo que dicen nuestros queridos huéspedes sobre su experiencia</span>
+                </p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="neo-card testimonial-slider">
+                    <div class="testimonial-track" id="testimonialTrack">
+                        <!-- Testimonial 1 -->
+                        <div class="testimonial-slide text-center">
+                            <div class="mb-8">
+                                <div class="flex justify-center mb-6">
+                                    <div class="flex text-yellow-400 text-2xl">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                                <blockquote class="text-2xl md:text-3xl font-light italic mb-8 leading-relaxed">
+                                    <span class="lang-en">"Best breakfast ever! The Eggs Benedict and avocado toast are absolutely divine. The atmosphere is buzzing and the service is lovely and attentive."</span>
+                                    <span class="lang-es hidden-lang">"¡El mejor desayuno de todos! Los Huevos Benedict y la tostada de aguacate son absolutamente divinos. El ambiente es vibrante y el servicio es encantador y atento."</span>
+                                </blockquote>
+                                <div class="flex items-center justify-center space-x-4">
+                                    <div class="w-16 h-16 rounded-full bg-gradient-to-r from-pink-400 to-purple-500 flex items-center justify-center text-white font-bold text-xl">S</div>
+                                    <div class="text-left">
+                                        <p class="font-semibold text-lg">Sarah Mitchell</p>
+                                        <p class="text-sm" style="color: var(--text-secondary);">Food Blogger, London</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Testimonial 2 -->
+                        <div class="testimonial-slide text-center">
+                            <div class="mb-8">
+                                <div class="flex justify-center mb-6">
+                                    <div class="flex text-yellow-400 text-2xl">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                                <blockquote class="text-2xl md:text-3xl font-light italic mb-8 leading-relaxed">
+                                    <span class="lang-en">"Hidden gem in Alfama! Artfully assembled dishes, buzzing atmosphere, and lovely attentive service. This place captures authentic Lisbon charm perfectly."</span>
+                                    <span class="lang-es hidden-lang">"¡Joya escondida en Alfama! Platos artísticamente ensamblados, ambiente vibrante y servicio encantador y atento. Este lugar captura perfectamente el auténtico encanto de Lisboa."</span>
+                                </blockquote>
+                                <div class="flex items-center justify-center space-x-4">
+                                    <div class="w-16 h-16 rounded-full bg-gradient-to-r from-blue-400 to-green-500 flex items-center justify-center text-white font-bold text-xl">M</div>
+                                    <div class="text-left">
+                                        <p class="font-semibold text-lg">Miguel Rodriguez</p>
+                                        <p class="text-sm" style="color: var(--text-secondary);">Travel Writer, Madrid</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Testimonial 3 -->
+                        <div class="testimonial-slide text-center">
+                            <div class="mb-8">
+                                <div class="flex justify-center mb-6">
+                                    <div class="flex text-yellow-400 text-2xl">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                                <blockquote class="text-2xl md:text-3xl font-light italic mb-8 leading-relaxed">
+                                    <span class="lang-en">"Cozy and romantic with generous portions and authentic Lisbon charm. The Shrimp Benedict is absolutely divine - a must-try!"</span>
+                                    <span class="lang-es hidden-lang">"Acogedor y romántico con porciones generosas y auténtico encanto de Lisboa. El Benedict de Camarón es absolutamente divino: ¡imprescindible!"</span>
+                                </blockquote>
+                                <div class="flex items-center justify-center space-x-4">
+                                    <div class="w-16 h-16 rounded-full bg-gradient-to-r from-orange-400 to-red-500 flex items-center justify-center text-white font-bold text-xl">A</div>
+                                    <div class="text-left">
+                                        <p class="font-semibold text-lg">Ana Lopes</p>
+                                        <p class="text-sm" style="color: var(--text-secondary);">Local Resident, Lisboa</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Navigation Dots -->
+                    <div class="flex justify-center space-x-3 mt-8">
+                        <button class="testimonial-dot w-4 h-4 rounded-full bg-orange-500 transition-all duration-300"></button>
+                        <button class="testimonial-dot w-4 h-4 rounded-full bg-gray-300 transition-all duration-300"></button>
+                        <button class="testimonial-dot w-4 h-4 rounded-full bg-gray-300 transition-all duration-300"></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section id="location" class="section-padding">
+        <div class="container">
+            <div class="text-center mb-20">
+                <h2 class="font-display text-5xl md:text-6xl font-bold mb-8 text-gradient">
+                    <span class="lang-en">Visit Our Haven</span>
+                    <span class="lang-es hidden-lang">Visita Nuestro Refugio</span>
+                </h2>
+                <p class="text-xl max-w-2xl mx-auto" style="color: var(--text-secondary);">
+                    <span class="lang-en">Find us in the heart of Alfama, where tradition meets exceptional taste</span>
+                    <span class="lang-es hidden-lang">Encuéntranos en el corazón de Alfama, donde la tradición se encuentra con el sabor excepcional</span>
+                </p>
+            </div>
+            
+            <div class="location-grid">
+                <!-- Map -->
+                <div class="neo-card p-8">
+                    <div class="w-full h-96 bg-gradient-to-br from-blue-100 via-indigo-100 to-purple-100 rounded-2xl flex items-center justify-center relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-blue-400/20 to-purple-400/20"></div>
+                        <div class="text-center relative z-10">
+                            <div class="neo-inset w-20 h-20 mx-auto mb-6 flex items-center justify-center">
+                                <i class="fas fa-map-marker-alt text-3xl text-blue-600"></i>
+                            </div>
+                            <h3 class="font-display text-2xl font-bold mb-2">
+                                <span class="lang-en">Interactive Map</span>
+                                <span class="lang-es hidden-lang">Mapa Interactivo</span>
+                            </h3>
+                            <p class="text-lg font-medium text-blue-700">Beco da Caridade 1</p>
+                            <p class="text-sm text-blue-600">Alfama, Lisboa</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Location Details -->
+                <div class="space-y-8">
+                    <div class="neo-card p-8">
+                        <h3 class="font-display text-3xl font-bold mb-8">
+                            <span class="lang-en">Location Details</span>
+                            <span class="lang-es hidden-lang">Detalles de Ubicación</span>
+                        </h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start space-x-4">
+                                <div class="neo-inset w-12 h-12 flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-map-marker-alt text-orange-500"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-lg mb-1">
+                                        <span class="lang-en">Address</span>
+                                        <span class="lang-es hidden-lang">Dirección</span>
+                                    </h4>
+                                    <p style="color: var(--text-secondary);">Beco da Caridade 1, Alfama, Lisboa</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-4">
+                                <div class="neo-inset w-12 h-12 flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-clock text-green-500"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-lg mb-1">
+                                        <span class="lang-en">Opening Hours</span>
+                                        <span class="lang-es hidden-lang">Horarios de Apertura</span>
+                                    </h4>
+                                    <p style="color: var(--text-secondary);">
+                                        <span class="lang-en">Daily: 8:00 AM - 4:00 PM</span>
+                                        <span class="lang-es hidden-lang">Diario: 8:00 AM - 4:00 PM</span>
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-4">
+                                <div class="neo-inset w-12 h-12 flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-phone text-blue-500"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-lg mb-1">
+                                        <span class="lang-en">Phone</span>
+                                        <span class="lang-es hidden-lang">Teléfono</span>
+                                    </h4>
+                                    <p style="color: var(--text-secondary);">+351 2188-642-65</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="neo-card p-8">
+                        <h3 class="font-display text-2xl font-bold mb-6">
+                            <span class="lang-en">How to Find Us</span>
+                            <span class="lang-es hidden-lang">Cómo Encontrarnos</span>
+                        </h3>
+                        <p class="mb-6" style="color: var(--text-secondary);">
+                            <span class="lang-en">Located in the charming cobblestone streets of Alfama, just a 5-minute walk from Fado Museum and 10 minutes from Lisbon Cathedral.</span>
+                            <span class="lang-es hidden-lang">Ubicado en las encantadoras calles empedradas de Alfama, a solo 5 minutos a pie del Museo del Fado y 10 minutos de la Catedral de Lisboa.</span>
+                        </p>
+                        <a href="https://maps.app.goo.gl/1zX2jF3rRCMoAYjJ9" target="_blank" class="neo-button w-full py-4 font-semibold text-lg group block text-center">
+                            <span class="relative z-10">
+                                <i class="fas fa-directions mr-3"></i>
+                                <span class="lang-en">Get Directions</span>
+                                <span class="lang-es hidden-lang">Obtener Direcciones</span>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Media Section -->
+    <section class="section-padding" style="background: var(--secondary);">
+        <div class="container">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-5xl md:text-6xl font-bold mb-8 text-gradient">
+                    <span class="lang-en">Stay Connected</span>
+                    <span class="lang-es hidden-lang">Mantente Conectado</span>
+                </h2>
+                <p class="text-xl max-w-2xl mx-auto mb-12" style="color: var(--text-secondary);">
+                    <span class="lang-en">Follow us for daily specials, behind-the-scenes moments, and foodie inspiration</span>
+                    <span class="lang-es hidden-lang">Síguenos para especiales diarios, momentos detrás de escena e inspiración gastronómica</span>
+                </p>
+                
+                <div class="flex justify-center space-x-8 mb-12">
+                    <a href="#" class="neo-card p-6 group hover:scale-110 transition-all duration-300">
+                        <i class="fab fa-instagram text-4xl text-gradient mb-4 block group-hover:scale-110 transition-transform"></i>
+                        <p class="font-semibold">Instagram</p>
+                        <p class="text-sm" style="color: var(--text-secondary);">@breakfastlovers</p>
+                    </a>
+                    <a href="#" class="neo-card p-6 group hover:scale-110 transition-all duration-300">
+                        <i class="fab fa-facebook text-4xl text-gradient mb-4 block group-hover:scale-110 transition-transform"></i>
+                        <p class="font-semibold">Facebook</p>
+                        <p class="text-sm" style="color: var(--text-secondary);">Breakfast Lovers</p>
+                    </a>
+                    <a href="#" class="neo-card p-6 group hover:scale-110 transition-all duration-300">
+                        <i class="fab fa-tripadvisor text-4xl text-gradient mb-4 block group-hover:scale-110 transition-transform"></i>
+                        <p class="font-semibold">TripAdvisor</p>
+                        <p class="text-sm" style="color: var(--text-secondary);">5.0 ★★★★★</p>
+                    </a>
+                </div>
+                
+                <div class="neo-card p-8 max-w-2xl mx-auto">
+                    <h3 class="font-display text-2xl font-bold mb-4">
+                        <span class="lang-en">Newsletter</span>
+                        <span class="lang-es hidden-lang">Boletín</span>
+                    </h3>
+                    <p class="mb-6" style="color: var(--text-secondary);">
+                        <span class="lang-en">Get weekly updates on new dishes and special events</span>
+                        <span class="lang-es hidden-lang">Recibe actualizaciones semanales sobre nuevos platos y eventos especiales</span>
+                    </p>
+                    <div class="flex gap-4">
+                        <input type="email" placeholder="Enter your email" class="flex-1 neo-inset px-6 py-3 rounded-full focus:outline-none focus:ring-2 focus:ring-orange-500">
+                        <button class="neo-button px-8 py-3 font-semibold">
+                            <span class="lang-en">Subscribe</span>
+                            <span class="lang-es hidden-lang">Suscribirse</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-16">
+        <div class="container">
+            <div class="text-center mb-12">
+                <div class="neo-card p-6 inline-block">
+                    <p class="text-2xl font-bold text-gradient">
+                        <span class="lang-en">You are visitor number</span>
+                        <span class="lang-es hidden-lang">Eres el visitante número</span>
+                        <span id="visitorCount" class="ml-2">1,247</span>
+                    </p>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+                <div class="text-center">
+                    <h4 class="font-display text-2xl font-bold mb-6 text-gradient">Breakfast Lovers</h4>
+                    <p style="color: var(--text-secondary);">
+                        <span class="lang-en">Your brunch haven in Alfama's heart</span>
+                        <span class="lang-es hidden-lang">Tu refugio de brunch en el corazón de Alfama</span>
+                    </p>
+                </div>
+                
+                <div class="text-center">
+                    <h5 class="font-semibold text-lg mb-4">
+                        <span class="lang-en">Quick Links</span>
+                        <span class="lang-es hidden-lang">Enlaces Rápidos</span>
+                    </h5>
+                    <div class="space-y-2">
+                        <a href="#home" class="block hover:text-orange-500 transition-colors">
+                            <span class="lang-en">Home</span>
+                            <span class="lang-es hidden-lang">Inicio</span>
+                        </a>
+                        <a href="#menu" class="block hover:text-orange-500 transition-colors">
+                            <span class="lang-en">Menu</span>
+                            <span class="lang-es hidden-lang">Menú</span>
+                        </a>
+                        <a href="#about" class="block hover:text-orange-500 transition-colors">
+                            <span class="lang-en">About</span>
+                            <span class="lang-es hidden-lang">Nosotros</span>
+                        </a>
+                        <a href="#location" class="block hover:text-orange-500 transition-colors">
+                            <span class="lang-en">Visit</span>
+                            <span class="lang-es hidden-lang">Visitar</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="text-center">
+                    <h5 class="font-semibold text-lg mb-4">
+                        <span class="lang-en">Hours</span>
+                        <span class="lang-es hidden-lang">Horarios</span>
+                    </h5>
+                    <p style="color: var(--text-secondary);">
+                        <span class="lang-en">Daily<br>8:00 AM - 4:00 PM</span>
+                        <span class="lang-es hidden-lang">Diario<br>8:00 AM - 4:00 PM</span>
+                    </p>
+                </div>
+                
+                <div class="text-center">
+                    <h5 class="font-semibold text-lg mb-4">
+                        <span class="lang-en">Contact</span>
+                        <span class="lang-es hidden-lang">Contacto</span>
+                    </h5>
+                    <p style="color: var(--text-secondary);">
+                        Beco da Caridade 1<br>
+                        Alfama, Lisboa<br>
+                        +351 2188-642-65
+                    </p>
+                </div>
+            </div>
+            
+            <div class="text-center pt-8 border-t border-gray-200">
+                <p style="color: var(--text-secondary);">
+                    &copy; 2024 Breakfast Lovers. 
+                    <span class="lang-en">All rights reserved. Made with ❤️ in Lisboa.</span>
+                    <span class="lang-es hidden-lang">Todos los derechos reservados. Hecho con ❤️ en Lisboa.</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll Indicator
+        function updateScrollIndicator() {
+            const scrollTop = window.pageYOffset;
+            const docHeight = document.body.scrollHeight - window.innerHeight;
+            const scrollPercent = scrollTop / docHeight;
+            document.getElementById('scrollIndicator').style.transform = `scaleX(${scrollPercent})`;
+        }
+
+        window.addEventListener('scroll', updateScrollIndicator);
+
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        let isDark = false;
+
+        themeToggle.addEventListener('click', () => {
+            isDark = !isDark;
+            document.body.setAttribute('data-theme', isDark ? 'dark' : '');
+            themeIcon.className = isDark ? 'fas fa-moon' : 'fas fa-sun';
+        });
+
+        // Language Toggle
+        const langToggle = document.getElementById('langToggle');
+        const currentLang = document.getElementById('currentLang');
+        let isEnglish = true;
+
+        langToggle.addEventListener('click', () => {
+            isEnglish = !isEnglish;
+            currentLang.textContent = isEnglish ? 'EN' : 'ES';
+            
+            document.querySelectorAll('.lang-en').forEach(el => {
+                el.classList.toggle('hidden-lang', !isEnglish);
+            });
+            document.querySelectorAll('.lang-es').forEach(el => {
+                el.classList.toggle('hidden-lang', isEnglish);
+            });
+            
+            updateTestimonials();
+        });
+
+        // Testimonials
+        const testimonials = [
+            {
+                en: "Best breakfast ever! The Eggs Benedict and avocado toast are absolutely divine. The atmosphere is buzzing and the service is lovely and attentive.",
+                es: "¡El mejor desayuno de todos! Los Huevos Benedict y la tostada de aguacate son absolutamente divinos. El ambiente es vibrante y el servicio es encantador y atento.",
+                author: "Sarah Mitchell",
+                role: "Food Blogger, London"
+            },
+            {
+                en: "Hidden gem in Alfama! Artfully assembled dishes, buzzing atmosphere, and lovely attentive service. This place captures authentic Lisbon charm perfectly.",
+                es: "¡Joya escondida en Alfama! Platos artísticamente ensamblados, ambiente vibrante y servicio encantador y atento. Este lugar captura perfectamente el auténtico encanto de Lisboa.",
+                author: "Miguel Rodriguez",
+                role: "Travel Writer, Madrid"
+            },
+            {
+                en: "Cozy and romantic with generous portions and authentic Lisbon charm. The Shrimp Benedict is absolutely divine - a must-try!",
+                es: "Acogedor y romántico con porciones generosas y auténtico encanto de Lisboa. El Benedict de Camarón es absolutamente divino: ¡imprescindible!",
+                author: "Ana Lopes",
+                role: "Local Resident, Lisboa"
+            }
+        ];
+
+        let currentTestimonial = 0;
+        const testimonialTrack = document.getElementById('testimonialTrack');
+        const testimonialDots = document.querySelectorAll('.testimonial-dot');
+
+        function updateTestimonials() {
+            testimonialTrack.style.transform = `translateX(-${currentTestimonial * 100}%)`;
+            
+            testimonialDots.forEach((dot, index) => {
+                dot.classList.toggle('bg-orange-500', index === currentTestimonial);
+                dot.classList.toggle('bg-gray-300', index !== currentTestimonial);
+            });
+        }
+
+        function nextTestimonial() {
+            currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+            updateTestimonials();
+        }
+
+        // Auto-rotate testimonials
+        setInterval(nextTestimonial, 6000);
+
+        // Dot click handlers
+        testimonialDots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                currentTestimonial = index;
+                updateTestimonials();
+            });
+        });
+
+        // Navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Active navigation
+        function updateActiveNav() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-item');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (window.pageYOffset >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updateActiveNav);
+
+        // Visitor Counter Animation
+        function animateCounter() {
+            const counter = document.getElementById('visitorCount');
+            const target = 1247;
+            let current = 1000;
+            const increment = target / 100;
+            
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                counter.textContent = Math.floor(current).toLocaleString();
+            }, 20);
+        }
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                    
+                    // Trigger counter animation when footer is visible
+                    if (entry.target.tagName === 'FOOTER') {
+                        animateCounter();
+                    }
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('.neo-card, .menu-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
+            observer.observe(el);
+        });
+
+        observer.observe(document.querySelector('footer'));
+
+        // Parallax effect
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallaxElements = document.querySelectorAll('.floating-element');
+            
+            parallaxElements.forEach((element, index) => {
+                const speed = 0.5 + (index * 0.1);
+                element.style.transform = `translateY(${scrolled * speed}px) rotate(${scrolled * 0.1}deg)`;
+            });
+        });
+
+        // Initialize
+        updateActiveNav();
+        updateTestimonials();
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'972c9b42e3907a06',t:'MTc1NTgwNTI3MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
